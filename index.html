@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#285943">
+    <meta name="description" content="好好意语 A2–B1 互动练习：La derivazione – Parte 2">
+    <title>La derivazione – Parte 2｜好好意语</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="site-header">
+        <button class="brand" id="home-button" type="button" aria-label="返回当前步骤顶部">
+          <span class="brand-mark" aria-hidden="true">好</span>
+          <span><strong>好好意语</strong><small>HAOHAO ITALIANO</small></span>
+        </button>
+        <button class="restart-link" id="restart-button" type="button">Ricomincia<span>重新开始</span></button>
+      </header>
+
+      <section class="lesson-card" aria-labelledby="page-title">
+        <div class="lesson-topbar">
+          <div>
+            <p class="eyebrow">A2–B1 · LESSICO E GRAMMATICA</p>
+            <p class="step-name" id="step-name">Prima di iniziare</p>
+          </div>
+          <p class="progress-copy" id="progress-copy" aria-live="polite">1 / 8</p>
+        </div>
+        <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+
+        <div id="app" tabindex="-1"></div>
+
+        <nav class="lesson-nav" aria-label="学习步骤导航">
+          <button class="secondary-button" id="back-button" type="button">Indietro <span>返回</span></button>
+          <button class="primary-button" id="next-button" type="button">Continua <span>继续</span></button>
+        </nav>
+      </section>
+
+      <footer>好好意语 · Italiano passo dopo passo（一步一步学意大利语）</footer>
+    </main>
+
+    <div class="dialog-backdrop" id="restart-dialog" hidden>
+      <section class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="restart-title">
+        <h2 id="restart-title">Ricominciare?</h2>
+        <p>重新开始会清除本练习保存在此设备上的进度。</p>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancel-restart" type="button">Annulla <span>取消</span></button>
+          <button class="danger-button" id="confirm-restart" type="button">Ricomincia <span>重新开始</span></button>
+        </div>
+      </section>
+    </div>
+
+    <script src="exercise-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
