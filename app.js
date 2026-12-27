@@ -123,14 +123,31 @@
   }
 
   function renderFamilies() {
-    app.innerHTML = titleBlock("PARTE 1", "Scopri le famiglie di parole", "认识常见词族和构词后缀。") +
-      '<div class="family-list">' + DATA.familyGroups.map(function (group) {
-        return '<details class="family-card"><summary><span>' + group.title + '</span><small>' + group.rule + '</small></summary>' +
-          '<div class="table-wrap"><table><thead><tr><th>Parola di partenza</th><th>Parola derivata</th><th>中文</th></tr></thead><tbody>' +
-          group.rows.map(function (row) { return '<tr><td data-label="原词">' + row[0] + '</td><td data-label="派生词">' + row[1] + '</td><td data-label="中文">' + row[2] + '</td></tr>'; }).join("") +
-          '</tbody></table></div></details>';
+    app.innerHTML = titleBlock("PARTE 1", "Scopri le famiglie di parole", "认识常见词族和构词后缀。<br>点击每组下方的按钮，查看完整词汇表。") +
+      '<div class="family-list">' + DATA.familyGroups.map(function (group, groupIndex) {
+        var tableId = "family-table-" + groupIndex;
+        return '<section class="family-card" aria-labelledby="family-title-' + groupIndex + '">' +
+          '<div class="family-heading"><h2 id="family-title-' + groupIndex + '">' + group.title + '</h2><p>' + group.rule + '</p></div>' +
+          '<div class="table-wrap" id="' + tableId + '"><table><thead><tr><th>Parola di partenza</th><th>Parola derivata</th><th>中文</th></tr></thead><tbody>' +
+          group.rows.map(function (row, rowIndex) {
+            return '<tr' + (rowIndex > 2 ? ' class="family-extra-row" hidden' : '') + '><td data-label="原词">' + row[0] + '</td><td data-label="派生词">' + row[1] + '</td><td data-label="中文">' + row[2] + '</td></tr>';
+          }).join("") +
+          '</tbody></table></div><p class="family-ellipsis" aria-hidden="true">···</p>' +
+          '<button class="family-toggle" type="button" aria-expanded="false" aria-controls="' + tableId + '">Mostra tutte le parole ⌄</button></section>';
       }).join("") + '</div>' +
       '<section class="attention-box"><h2>Attenzione!</h2><p><strong>Non tutti i nomi hanno un aggettivo corrispondente.</strong><br>并不是所有的名词都有对应的派生形容词。</p><p>构词规律可以帮助我们认识和记忆单词，但不能随意添加后缀来创造单词。</p></section>';
+    Array.prototype.forEach.call(document.querySelectorAll(".family-toggle"), function (button) {
+      button.addEventListener("click", function () {
+        var card = button.closest(".family-card");
+        var expanded = button.getAttribute("aria-expanded") === "true";
+        Array.prototype.forEach.call(card.querySelectorAll(".family-extra-row"), function (row) {
+          row.hidden = expanded;
+        });
+        card.querySelector(".family-ellipsis").hidden = !expanded;
+        button.setAttribute("aria-expanded", String(!expanded));
+        button.textContent = expanded ? "Mostra tutte le parole ⌄" : "Mostra meno ⌃ / 收起";
+      });
+    });
     setNav(true, true, 'Inizia gli esercizi <span>开始练习</span>');
   }
 
